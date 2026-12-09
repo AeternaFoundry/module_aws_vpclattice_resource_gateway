@@ -10,5 +10,14 @@ resource "aws_vpclattice_resource_gateway" "vpclattice_resource_gateways" {
   resource_config_dns_resolution = each.value.resource_config_dns_resolution
   security_group_ids             = each.value.security_group_ids
   tags                           = each.value.tags
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
